@@ -1,14 +1,14 @@
 {
- "updated": "2026-11-29T11:01:50+00:00",
+ "updated": "2026-11-29T15:17:06+00:00",
  "searches": [
   {
    "slug": "max4500-km150000-des2012",
    "label": "Toutes Marques · ≤ 4 500 € · ≤ 150 000 km · dès 2012",
-   "count": 1006,
-   "updated": "2026-11-29T11:01:46+00:00",
-   "error": null,
-   "new": 24,
-   "deals": 234,
+   "count": 998,
+   "updated": "2026-11-29T15:16:56+00:00",
+   "error": "page 47 : HTTP 504 sur https://www.autoscout24.be/fr/lst?atype=C&cy=B&sort=standard&desc=0&page=47&ustate=N%2CU&priceto=4500&fregfrom=2012&kmto=150000",
+   "new": 39,
+   "deals": 236,
    "watched": true
   }
  ]

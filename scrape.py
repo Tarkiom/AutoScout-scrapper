@@ -450,10 +450,13 @@ DESC_FLAGS = [
     (r"(en|tomb[ée]e? en) panne", "en panne"),
     (r"voyant moteur (allum|on\b)", "voyant moteur allumé"),
     (r"probl[eè]mes? (de |d'|au |à la |a la )?(moteur|bo[iî]te|embrayage|turbo|injecteurs?|distribution|frein|direction|[ée]lectrique)", "problème mécanique"),
+    (r"bruit (moteur|au moteur|dans le moteur|de (la )?distribution)|moteur (fait du bruit|bruyant|claque|cogne|tousse|broute)|claquement moteur|fum[ée]e (blanche|bleue|noire)", "bruit/fumée moteur"),
+    (r"^\W*export\b|^\W*(marchand|n[ée]gociant)s?\b|\b(export|marchands?|n[ée]gociants?)( ?/ ?| ou | of | et )?(export|marchands?|n[ée]gociants?|handelaars?)? ?(only|uniquement|uniqement|uniqument|seulement)\b|\b(marchands?|n[ée]gociants?) ou export\b|\bexport ou (marchands?|n[ée]gociants?)\b|\bexport of handelaars?\b", "vente marchand/export"),
     (r"accident[ée]e?s?|sinistr[ée]e?|d[ée]g[aâ]ts? (de )?carross", "accidentée"),
     (r"(uniquement|seulement|r[ée]serv[ée]e?|r[ée]serv[ée]e? aux?|vente|prix|pour) (aux |pour )?(les )?(marchands?|n[ée]gociants?|export|professionnels?)", "vente marchand/export"),
     # --- néerlandais
-    (r"motor (kapot|defect|stuk|hs)|motorschade|motorprobleem|problemen? met (de )?motor", "moteur HS (nl)"),
+    (r"motor (kapot|defect|stuk|hs)|motorschade|motor ?probleem|probleem (met |aan )?(de )?motor|problemen? met (de )?motor", "moteur HS (nl)"),
+    (r"motor maakt (veel |een )?(lawaai|geluid|tikgeluid)|(lawaai|geluid|tikgeluid|getik) (in|van|uit|aan) (de )?motor|motorgeluid|motor tikt|rookt (wit|blauw|zwart)|witte rook|blauwe rook", "bruit/fumée moteur (nl)"),
     (r"(versnellingsbak|bak|koppeling|turbo|distributie) (kapot|defect|stuk)|(versnellingsbak|koppelings?)probleem|problemen? met (de )?(versnellingsbak|koppeling|turbo)", "problème mécanique (nl)"),
     (r"koppakking", "joint de culasse (nl)"),
     (r"(start|rijdt|loopt) niet( meer)?|niet (meer )?rijdend|niet rijklaar|rijdt niet", "ne démarre/roule pas (nl)"),
@@ -464,6 +467,7 @@ DESC_FLAGS = [
     (r"(enkel|alleen|uitsluitend|voor) (voor |aan )?(de )?(handelaars?|handelaren|opkopers?|export|garages?)|handelsprijs|\bvoor export\b", "vente marchand/export (nl)"),
     # --- anglais
     (r"engine (problem|failure|damage|issue|knock|is dead|blown)|blown engine|head gasket", "problème moteur (en)"),
+    (r"engine (noise|makes (a )?noise|knocking|ticking|smokes?)|noisy engine|(white|blue|black) smoke", "bruit/fumée moteur (en)"),
     (r"gearbox (problem|issue|failure)|clutch (problem|slipping|gone)", "problème mécanique (en)"),
     (r"(does ?n.?t|won.?t|will not|not) (start|run|drive)|non[- ]runner|not running", "ne démarre/roule pas (en)"),
     (r"for (spare )?parts|spares (or|and) repairs?", "pour pièces (en)"),
@@ -506,7 +510,7 @@ def description_reasons(c: dict, text: str) -> list[str]:
     return reasons
 
 
-DESC_VERSION = 3   # augmenter quand les règles changent : les descriptions gardées sont réévaluées
+DESC_VERSION = 4   # augmenter quand les règles changent : les descriptions gardées sont réévaluées
 
 
 def check_descriptions(cars: list[dict], previous: dict):

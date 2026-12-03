@@ -713,7 +713,15 @@ const LABELS = { 'top-price': ['très bon prix AS24', 'good'], 'good-price': ['b
 const label = c => (c.price_label || '').trim();
 const isPro = c => (c.seller || '').toLowerCase().startsWith('d');          // Dealer
 const sellerLabel = c => !c.seller ? '' : isPro(c) ? (c.seller_name ? `Garage · ${c.seller_name}` : 'Garage') : 'Particulier';
-const isNew = c => !!(c.is_new || c.as24_new);
+// « Nouveau » = vue pour la première fois par le scraper il y a moins de 48 h (le drapeau « nouvelle offre »
+// d'AutoScout24 revient quand un garage republie ou remonte son annonce : pas fiable).
+const isNew = c => {
+  if (c.is_new) return true;
+  if (!c.first_seen) return false;
+  const t = new Date(c.first_seen);
+  if (trackStart && Math.abs(t - trackStart) < 36e5) return false;   // déjà là au tout premier passage : âge inconnu
+  return Date.now() - t < 48 * 36e5;
+};
 const isDeal = c => !c.suspicious && ((c.delta != null && c.delta <= -0.15)
   || ((label(c) === 'top-price' || label(c) === 'toolow-price') && (c.delta == null || c.delta <= 0)));   // jamais au-dessus du prix moyen
 const plate = (txt, cls = '') => `<span class="plate ${cls}"><span class="eu"><svg><use href="#stars"/></svg><b>B</b></span><span class="txt">${txt}</span></span>`;
@@ -1061,7 +1069,7 @@ function drawGrid(reveal = false) {
     && (!$('#strictRadius').checked || !outOfRadius(c))
     && (!sellerF() || (sellerF() === 'pro') === isPro(c))
     && (!$('#maxDist').value || (dist(c) ?? Infinity) <= +$('#maxDist').value));
-  const key = { deal: c => c.suspicious ? 8 : (c.delta ?? 9), new: c => -(new Date(c.first_seen || 0).getTime() + (c.as24_new ? 6e7 : 0)), price: c => c.price ?? Infinity,
+  const key = { deal: c => c.suspicious ? 8 : (c.delta ?? 9), new: c => -new Date(c.first_seen || 0).getTime(), price: c => c.price ?? Infinity,
                 '-price': c => -(c.price ?? 0), km: c => c.km ?? Infinity, '-year': c => -(c.year ?? 0),
                 old: c => -(days(c) ?? 0), dist: c => dist(c) ?? Infinity }[order];
   list.sort((a, b) => key(a) - key(b));

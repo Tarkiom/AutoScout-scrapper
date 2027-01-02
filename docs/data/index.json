@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-01T23:01:49+00:00",
+ "updated": "2027-01-02T05:01:41+00:00",
  "searches": [
   {
    "slug": "max4500-km150000-des2012",
    "label": "Toutes Marques · ≤ 4 500 € · ≤ 150 000 km · dès 2012",
-   "count": 913,
-   "updated": "2027-01-01T23:01:46+00:00",
+   "count": 909,
+   "updated": "2027-01-02T05:01:39+00:00",
    "error": null,
-   "new": 8,
-   "deals": 238,
+   "new": 0,
+   "deals": 240,
    "watched": true
   }
  ]
